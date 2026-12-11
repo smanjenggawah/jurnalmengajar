@@ -1,5 +1,5 @@
-const CACHE_NAME = 'jurnal-smanjah-v1';
-const STATIC_ASSETS = ['./icon.png', './manifest.json'];
+const CACHE_NAME = 'jurnal-smanjah-v2';
+const STATIC_ASSETS = ['./app-icon.png', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -20,7 +20,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  if (url.endsWith('/icon.png') || url.endsWith('/manifest.json')) {
+  if (url.endsWith('/app-icon.png') || url.endsWith('/manifest.json')) {
     event.respondWith(
       caches.match(event.request).then((cached) => cached || fetch(event.request))
     );
