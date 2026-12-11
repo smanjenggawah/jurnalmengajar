@@ -1,10 +1,13 @@
 {
+  "id": "./",
   "name": "Jurnal Mengajar SMAN Jenggawah",
   "short_name": "Jurnal SMANJAH",
   "description": "Aplikasi Jurnal Mengajar, Presensi Kelas, dan Bukti Live KBM SMAN Jenggawah",
+  "lang": "id",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#1e3a8a",
   "theme_color": "#1e3a8a",
   "orientation": "portrait",
@@ -13,13 +16,19 @@
       "src": "app-icon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "app-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
