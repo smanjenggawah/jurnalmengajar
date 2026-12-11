@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Jurnal Mengajar - SMAN Jenggawah</title>
 
-  <!-- PWA Manifest & Ikon (Android & iOS) -->
+  <!-- PWA Manifest & Ikon Aplikasi (app-icon.png) -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="app-icon.png">
   <link rel="apple-touch-icon" href="app-icon.png">
 
-  <!-- Warna Status Bar & Layar Penuh -->
+  <!-- Warna Status Bar & Mode Layar Penuh (Android & iOS) -->
   <meta name="theme-color" content="#1e3a8a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,6 +34,49 @@
       height: 100%;
       border: none;
       display: block;
+    }
+    #setupNotice {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+    #setupNotice .card {
+      max-width: 420px;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    #setupNotice img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+    #setupNotice h1 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+    }
+    #setupNotice p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #475569;
+    }
+    #setupNotice code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #b91c1c;
     }
     /* Banner Instal PWA (hanya muncul di browser HP, tersembunyi di dalam APK) */
     #installBanner {
@@ -85,9 +128,22 @@
   </style>
 </head>
 <body>
-  <!-- Tanpa atribut sandbox agar cetak PDF, GPS, kamera, dan link Drive/Maps berjalan penuh -->
+
+  <!-- Peringatan jika URL Web App /exec belum diganti -->
+  <div id="setupNotice">
+    <div class="card">
+      <img src="app-icon.png" alt="Jurnal SMAN Jenggawah" onerror="this.style.display='none'">
+      <h1>Jurnal Mengajar SMAN Jenggawah</h1>
+      <p>
+        Ganti <code>URL_WEB_APP_APPS_SCRIPT_ANDA</code> di dalam file <code>index.html</code>
+        dengan URL Web App (<code>/exec</code>) dari Google Apps Script Anda.
+      </p>
+    </div>
+  </div>
+
+  <!-- Frame Utama Aplikasi (tanpa sandbox agar GPS, kamera, cetak PDF, & Drive berjalan lancar) -->
   <iframe
-    src="https://script.google.com/macros/s/AKfycbwo9oFzl88HaL0y-eXbDU8AtK7Whg1UxV2CNECFXb2JvYsktMTpJFYXvZCddrqSz0phMA/exec"
+    id="appFrame"
     allow="geolocation; camera"
     allowfullscreen>
   </iframe>
@@ -105,6 +161,21 @@
   </div>
 
   <script>
+    // =========================================================================
+    // TEMPELKAN URL WEB APP (/exec) JURNAL MENGAJAR APPS SCRIPT DI BAWAH INI
+    // =========================================================================
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwo9oFzl88HaL0y-eXbDU8AtK7Whg1UxV2CNECFXb2JvYsktMTpJFYXvZCddrqSz0phMA/exec';
+
+    const frame = document.getElementById('appFrame');
+    const setupNotice = document.getElementById('setupNotice');
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('URL_WEB_APP_')) {
+      frame.style.display = 'none';
+      setupNotice.style.display = 'flex';
+    } else {
+      frame.src = APPS_SCRIPT_URL;
+    }
+
     const isApkWebView = navigator.userAgent.indexOf('JurnalSMANJAH_APK') !== -1;
 
     if ('serviceWorker' in navigator && !isApkWebView) {
@@ -113,7 +184,7 @@
       });
     }
 
-    let deferredPrompt;
+    let deferredPrompt = null;
     const banner = document.getElementById('installBanner');
     const btnInstall = document.getElementById('btnInstallApp');
     const btnClose = document.getElementById('btnCloseInstall');
@@ -133,8 +204,13 @@
       deferredPrompt = null;
     });
 
-    btnClose.addEventListener('click', () => { banner.style.display = 'none'; });
-    window.addEventListener('appinstalled', () => { banner.style.display = 'none'; });
+    btnClose.addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      banner.style.display = 'none';
+    });
   </script>
 </body>
 </html>
