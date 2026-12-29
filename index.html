@@ -189,7 +189,7 @@
       </div>
       <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
         <div id="loginDeviceNotice" class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900 leading-relaxed">
-          Masukkan <b>NIP / ID Guru</b> Anda untuk masuk. Pengisian Jurnal &amp; Foto hanya tersedia melalui <b>HP</b>. Akun Admin wajib memasukkan password.
+          Masukkan <b>NIP / ID Guru</b> Anda untuk masuk. Pengisian Jurnal &amp; Foto hanya tersedia melalui <b>HP</b>.
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / ID Guru</label>
@@ -1599,10 +1599,10 @@
       if (!box) return;
       if (isMobileDevice()) {
         box.className = 'bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900 leading-relaxed';
-        box.innerHTML = 'Perangkat terdeteksi: <b>HP (' + escapeHtml(getDeviceLabel()) + ')</b>. Guru dapat mengisi Jurnal, Foto KBM, dan seluruh menu lainnya (tombol <b>Keluar</b> dilindungi PIN Admin). Akun Admin wajib memasukkan password.';
+        box.innerHTML = 'Perangkat terdeteksi: <b>HP (' + escapeHtml(getDeviceLabel()) + ')</b>. Guru dapat mengisi Jurnal, Foto KBM, dan seluruh menu lainnya.';
       } else {
         box.className = 'bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-950 leading-relaxed';
-        box.innerHTML = 'Perangkat terdeteksi: <b>PC / Laptop (' + escapeHtml(getDeviceLabel()) + ')</b>. Guru dapat mengakses Riwayat, Rekap Absensi, Buku Nilai, dan Catatan (<b>Input Jurnal &amp; Foto dinonaktifkan</b>). Akun Admin wajib memasukkan password.';
+        box.innerHTML = 'Perangkat terdeteksi: <b>PC / Laptop (' + escapeHtml(getDeviceLabel()) + ')</b>. Guru dapat mengakses Riwayat, Rekap Absensi, Buku Nilai, dan Catatan (<b>Input Jurnal &amp; Foto dinonaktifkan</b>).';
       }
     }
 
