@@ -355,7 +355,7 @@
               <input type="date" id="tanggal" onchange="onTanggalJurnalChange()" required
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
               <p id="hintTanggalKunci" class="hidden text-[11px] text-amber-700 mt-1">
-                Dikunci otomatis sesuai tanggal hari ini (hanya Admin yang bisa ubah).
+                Dikunci otomatis sesuai tanggal hari ini.
               </p>
             </div>
             <div>
@@ -1495,7 +1495,7 @@
         <button type="button" onclick="tutupModalPinLogout()" class="text-blue-200 hover:text-white text-lg font-bold px-1">&times;</button>
       </div>
       <div class="p-5 space-y-3">
-        <p class="text-xs text-slate-600">Tombol <b>Keluar</b> di HP dilindungi <b>PIN Admin</b> untuk mencegah ganti akun sembarangan. Masukkan <b>PIN Admin</b> untuk keluar:</p>
+        <p class="text-xs text-slate-600"></p>
         <input type="password" id="inputPinLogout" inputmode="numeric" autocomplete="off" required
           placeholder="Masukkan PIN Admin..."
           class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -1879,7 +1879,7 @@
       const btn = document.getElementById('btnGantiAkun');
       if (!btn || !currentUser) return;
       const terkunci = currentUser.role !== 'Admin' && isMobileDevice() && Boolean(masterData.config && masterData.config.hasPinGantiAkun);
-      btn.textContent = terkunci ? 'Keluar (PIN)' : 'Keluar';
+      btn.textContent = terkunci ? 'Keluar' : 'Keluar';
     }
 
     function enterApp(user) {
